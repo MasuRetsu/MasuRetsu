@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MasuRetsu | Minecraft Server Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="MasuRetsu - Professional Minecraft Server Administrator & Manager.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  background:#0a0a0a;
+}
+
+/* ===== THEME ===== */
+:root {
+  --bg: linear-gradient(135deg, #000000, #1a1a1a, #ffffff);
+  --card: rgba(255,255,255,0.15);
+  --border: rgba(255,255,255,0.25);
+  --primary: #ffffff;
+  --text: #f5f5f5;
+}
+
+body.light {
+  --bg: linear-gradient(135deg, #ffffff, #e5e5e5, #000000);
+  --card: rgba(0,0,0,0.08);
+  --border: rgba(0,0,0,0.25);
+  --primary: #000000;
+  --text: #111111;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body {
+  background: var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  transition: .4s ease;
+}
+
+.container {
+  max-width:900px;
+  margin:auto;
+  padding:90px 20px;
+}
+
+/* ===== TEXT ===== */
+h1 { font-size:3rem; color:var(--primary); }
+h2 { margin-top:80px; margin-bottom:20px; color:var(--primary); }
+
+.hero p {
+  margin-top:12px;
+  font-size:1.15rem;
+  opacity:.85;
+}
+
+/* ===== CARD ===== */
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:26px;
+  margin-top:22px;
+  backdrop-filter: blur(14px);
+  transition:.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow:0 25px 50px rgba(0,0,0,.4);
+}
+
+ul { padding-left:20px; }
+li { margin-bottom:10px; }
+
+/* ===== TOP BUTTONS ===== */
+.toggle, .contact-btn, .server-btn {
+  position:fixed;
+  top:20px;
+  padding:10px 16px;
+  border-radius:14px;
+  background:var(--card);
+  border:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  font-weight:600;
+  cursor:pointer;
+  z-index:10;
+}
+
+.toggle { right:20px; }
+.contact-btn { right:120px; }
+.server-btn { right:260px; }
+
+/* ===== POPUPS ===== */
+.popup {
+  position:fixed;
+  top:80px;
+  right:20px;
+  width:280px;
+  display:none;
+  z-index:10;
+}
+
+.popup a {
+  display:block;
+  margin-top:12px;
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ===== SCROLL ===== */
+.reveal {
+  opacity:0;
+  transform:translateY(50px);
+  transition:.7s cubic-bezier(.17,.67,.45,1.2);
+}
+.reveal.active {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align:center;
+  padding:40px;
+  opacity:.6;
+}
+
+@media(max-width:600px){
+  h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BUTTONS -->
+<div class="toggle" onclick="toggleTheme()">🌗</div>
+<div class="server-btn" onclick="toggleServer()">🌐 Main Server</div>
+<div class="contact-btn" onclick="toggleContact()">📩 Contact</div>
+
+<!-- SERVER POPUP -->
+<div class="popup card" id="serverBox">
+  <strong>Servers</strong>
+  <a href="https://discord.gg/gZFmarFZ" target="_blank">AstroMC</a>
+  <a href="https://discord.gg/DcUyjh4X" target="_blank">Team</a>
+</div>
+
+<!-- CONTACT POPUP -->
+<div class="popup card" id="contactBox">
+  <strong>Contact MasuRetsu</strong>
+  <a href="https://instagram.com/sauravxchad" target="_blank">Instagram: sauravxchad</a>
+  <a href="mailto:limbu89889@gmail.com">Gmail: limbu89889@gmail.com</a>
+  <a href="#">Discord: crinzys_</a>
+</div>
+
+<div class="container">
+
+<section class="hero reveal">
+  <h1>MasuRetsu</h1>
+  <p>Minecraft Server Administrator • Manager</p>
+</section>
+
+<section class="reveal">
+  <h2>Project</h2>
+  <div class="card">
+    Managing Minecraft servers with professionalism, discipline,
+    and long-term community stability.
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Skills</h2>
+  <div class="card">
+    <ul>
+      <li>Admin of Minecraft servers</li>
+      <li>Strong leadership & staff management</li>
+      <li>High potential for server growth</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>© 2026 MasuRetsu</footer>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+function toggleContact(){
+  const c=document.getElementById("contactBox");
+  c.style.display = c.style.display==="block" ? "none" : "block";
+}
+
+function toggleServer(){
+  const s=document.getElementById("serverBox");
+  s.style.display = s.style.display==="block" ? "none" : "block";
+}
+
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+  reveals.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-120){
+      el.classList.add("active");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
